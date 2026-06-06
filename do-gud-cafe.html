@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Do Güd Cafe · Marikina</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F5F0E8;
+    --warm-white: #FDFAF5;
+    --espresso: #1A0F08;
+    --mocha: #3D2314;
+    --caramel: #C4842A;
+    --gold: #D4A853;
+    --blush: #E8D5C4;
+    --sage: #8A9E8C;
+    --charcoal: #2C2420;
+    --text-muted: #6B5E56;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--warm-white);
+    color: var(--espresso);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.5rem 4rem;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(253,250,245,0.95);
+    backdrop-filter: blur(12px);
+    padding: 1rem 4rem;
+    border-bottom: 1px solid rgba(196,132,42,0.15);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--warm-white);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-logo { color: var(--espresso); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-links a { color: var(--text-muted); }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--caramel);
+    color: white !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 2px;
+  }
+  nav.scrolled .nav-cta { background: var(--caramel); color: white !important; }
+  .nav-cta:hover { background: var(--mocha) !important; color: white !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--espresso);
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 60% 40%, rgba(196,132,42,0.18) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 80% at 20% 80%, rgba(61,35,20,0.8) 0%, transparent 60%),
+      linear-gradient(160deg, #1A0F08 0%, #2C1A10 40%, #1A0F08 100%);
+  }
+  .hero-grain {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+  }
+  .hero-decor {
+    position: absolute; right: -80px; top: 50%; transform: translateY(-50%);
+    width: 600px; height: 600px;
+    border: 1px solid rgba(196,132,42,0.12);
+    border-radius: 50%;
+  }
+  .hero-decor::before {
+    content: ''; position: absolute; inset: 40px;
+    border: 1px solid rgba(196,132,42,0.08);
+    border-radius: 50%;
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    text-align: center;
+    max-width: 800px; padding: 0 2rem;
+    animation: fadeUp 1s ease 0.2s both;
+  }
+  .hero-eyebrow {
+    font-size: 0.75rem; letter-spacing: 0.25em;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 1rem;
+  }
+  .hero-eyebrow::before, .hero-eyebrow::after {
+    content: ''; display: block; width: 40px; height: 1px; background: var(--gold); opacity: 0.5;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3.5rem, 8vw, 6.5rem);
+    font-weight: 700;
+    line-height: 0.95;
+    color: var(--warm-white);
+    margin-bottom: 0.5rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+    display: block;
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: rgba(245,240,232,0.65);
+    margin: 1.8rem auto 2.8rem;
+    max-width: 480px; line-height: 1.7;
+    font-weight: 300;
+  }
+  .hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--caramel);
+    color: white;
+    padding: 1rem 2.5rem;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: #9e6820; transform: translateY(-1px); }
+  .btn-outline {
+    border: 1px solid rgba(245,240,232,0.35);
+    color: var(--cream);
+    padding: 1rem 2.5rem;
+    background: transparent; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.3s;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-badges {
+    position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 2rem; z-index: 2;
+    animation: fadeUp 1s ease 0.6s both;
+  }
+  .badge {
+    display: flex; align-items: center; gap: 0.5rem;
+    color: rgba(245,240,232,0.5);
+    font-size: 0.78rem; letter-spacing: 0.08em;
+  }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--sage); }
+
+  /* SECTION COMMONS */
+  section { position: relative; }
+  .section-label {
+    font-size: 0.72rem; letter-spacing: 0.25em; text-transform: uppercase;
+    color: var(--caramel); margin-bottom: 0.75rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 24px; height: 1px; background: var(--caramel);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: var(--espresso);
+  }
+  .section-title em { font-style: italic; color: var(--caramel); }
+
+  /* ABOUT */
+  .about {
+    padding: 7rem 4rem;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem;
+    align-items: center; max-width: 1300px; margin: 0 auto;
+  }
+  .about-text { }
+  .about-body {
+    margin-top: 1.5rem; color: var(--text-muted);
+    font-size: 1.05rem; line-height: 1.85; font-weight: 300;
+  }
+  .about-body strong { font-weight: 500; color: var(--mocha); }
+  .about-stats {
+    margin-top: 3rem;
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem;
+  }
+  .stat-item { border-top: 1px solid rgba(196,132,42,0.25); padding-top: 1rem; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700; color: var(--caramel);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.78rem; letter-spacing: 0.08em; color: var(--text-muted); margin-top: 0.3rem; text-transform: uppercase; }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-frame {
+    width: 100%; aspect-ratio: 4/5;
+    background: var(--blush);
+    border-radius: 4px;
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .about-img-frame::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(160deg, rgba(196,132,42,0.1) 0%, transparent 60%);
+  }
+  .about-img-placeholder {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem; opacity: 0.15; color: var(--mocha);
+    font-style: italic;
+  }
+  .about-accent-box {
+    position: absolute; bottom: -2rem; left: -2rem;
+    background: var(--espresso);
+    padding: 1.5rem 2rem;
+    border-radius: 4px;
+    color: var(--cream);
+  }
+  .accent-box-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--gold);
+    line-height: 1;
+  }
+  .accent-box-sub { font-size: 0.75rem; color: rgba(245,240,232,0.6); margin-top: 0.25rem; letter-spacing: 0.08em; }
+
+  /* DIVIDER */
+  .divider-band {
+    background: var(--espresso);
+    padding: 4rem;
+    display: flex; align-items: center; justify-content: center;
+    gap: 4rem; flex-wrap: wrap;
+    border-top: 1px solid rgba(196,132,42,0.15);
+    border-bottom: 1px solid rgba(196,132,42,0.15);
+  }
+  .divider-item {
+    display: flex; align-items: center; gap: 1rem; color: rgba(245,240,232,0.5);
+    font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase;
+  }
+  .divider-icon { font-size: 1.4rem; color: var(--gold); }
+
+  /* MENU */
+  .menu-section {
+    padding: 7rem 4rem;
+    max-width: 1300px; margin: 0 auto;
+  }
+  .menu-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 3.5rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .menu-tabs {
+    display: flex; gap: 0; border-bottom: 1px solid rgba(61,35,20,0.12);
+  }
+  .menu-tab {
+    padding: 0.6rem 1.5rem;
+    background: none; border: none;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem; font-weight: 400;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.2s;
+  }
+  .menu-tab.active { color: var(--caramel); border-bottom-color: var(--caramel); }
+  .menu-tab:hover { color: var(--caramel); }
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5px;
+    background: rgba(61,35,20,0.06);
+    border: 1px solid rgba(61,35,20,0.06);
+  }
+  .menu-card {
+    background: var(--warm-white);
+    padding: 2rem;
+    transition: background 0.25s;
+    cursor: pointer;
+  }
+  .menu-card:hover { background: var(--cream); }
+  .menu-card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
+  .menu-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 600; color: var(--espresso);
+    flex: 1; margin-right: 1rem;
+  }
+  .menu-price {
+    font-size: 0.9rem; font-weight: 500; color: var(--caramel);
+    white-space: nowrap;
+  }
+  .menu-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+  .menu-tag {
+    display: inline-block; margin-top: 0.75rem;
+    padding: 0.2rem 0.65rem;
+    background: rgba(196,132,42,0.1);
+    color: var(--caramel);
+    font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase;
+    border-radius: 2px;
+  }
+  .menu-category { display: block; }
+  .menu-category.hidden { display: none; }
+
+  /* VIBE / ATMOSPHERE */
+  .vibe-section { background: var(--cream); padding: 7rem 4rem; }
+  .vibe-inner { max-width: 1300px; margin: 0 auto; }
+  .vibe-header { text-align: center; margin-bottom: 4rem; }
+  .vibe-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 300px 300px;
+    gap: 1.5px;
+    background: rgba(61,35,20,0.08);
+  }
+  .vibe-cell {
+    background: var(--blush);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .vibe-cell.tall { grid-row: span 2; }
+  .vibe-cell-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,15,8,0.6) 0%, transparent 60%);
+    display: flex; align-items: flex-end; padding: 1.5rem;
+  }
+  .vibe-cell-label {
+    color: rgba(245,240,232,0.9);
+    font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .vibe-placeholder {
+    font-family: 'Playfair Display', serif;
+    font-size: 3rem; opacity: 0.15; color: var(--mocha); font-style: italic;
+  }
+
+  /* GOOD VIBES (values) */
+  .values-section { padding: 7rem 4rem; }
+  .values-inner { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.5fr; gap: 6rem; align-items: center; }
+  .values-list { display: flex; flex-direction: column; gap: 0; }
+  .value-item {
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(61,35,20,0.1);
+    display: flex; gap: 1.5rem; align-items: flex-start;
+    transition: all 0.2s;
+  }
+  .value-item:first-child { border-top: 1px solid rgba(61,35,20,0.1); }
+  .value-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem; font-weight: 600; color: var(--caramel);
+    opacity: 0.6; min-width: 1.5rem; padding-top: 0.2rem;
+  }
+  .value-content {}
+  .value-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 600; color: var(--espresso);
+    margin-bottom: 0.4rem;
+  }
+  .value-text { font-size: 0.9rem; color: var(--text-muted); line-height: 1.7; }
+  .values-quote {
+    background: var(--espresso);
+    padding: 3.5rem;
+    border-radius: 4px;
+    position: relative;
+  }
+  .values-quote::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 8rem; color: var(--caramel); opacity: 0.2;
+    position: absolute; top: 0; left: 2.5rem; line-height: 1;
+  }
+  .quote-text {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.6rem; line-height: 1.5;
+    color: var(--cream); font-style: italic;
+    position: relative; z-index: 1;
+  }
+  .quote-attr {
+    margin-top: 2rem; font-size: 0.8rem; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold); opacity: 0.8;
+  }
+  .quote-tag {
+    margin-top: 2rem;
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border: 1px solid rgba(212,168,83,0.3);
+    color: var(--gold);
+    font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+    border-radius: 1px;
+  }
+
+  /* REVIEWS */
+  .reviews-section { background: var(--espresso); padding: 7rem 4rem; }
+  .reviews-inner { max-width: 1300px; margin: 0 auto; }
+  .reviews-header { text-align: center; margin-bottom: 4rem; }
+  .reviews-header .section-label { justify-content: center; }
+  .reviews-header .section-label::before { display: none; }
+  .reviews-header .section-title { color: var(--cream); }
+  .rating-display { margin-top: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.75rem; }
+  .rating-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem; font-weight: 700; color: var(--gold); line-height: 1;
+  }
+  .rating-stars { color: var(--gold); font-size: 1.2rem; }
+  .rating-count { color: rgba(245,240,232,0.4); font-size: 0.85rem; }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 3rem;
+  }
+  .review-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    padding: 2rem;
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+  .review-card:hover { background: rgba(255,255,255,0.07); }
+  .review-stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; }
+  .review-text { color: rgba(245,240,232,0.75); font-size: 0.92rem; line-height: 1.75; font-style: italic; }
+  .review-name { margin-top: 1.5rem; font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(245,240,232,0.35); }
+
+  /* VISIT */
+  .visit-section { padding: 7rem 4rem; }
+  .visit-inner { max-width: 1300px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .visit-info-group { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.5rem; }
+  .visit-info-item { display: flex; gap: 1.25rem; }
+  .visit-icon { font-size: 1.1rem; color: var(--caramel); padding-top: 0.1rem; min-width: 1.5rem; }
+  .visit-info-label { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.25rem; }
+  .visit-info-value { font-size: 0.95rem; color: var(--espresso); line-height: 1.6; }
+  .visit-info-value a { color: var(--caramel); text-decoration: none; }
+  .visit-map {
+    aspect-ratio: 4/3;
+    background: var(--blush);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .visit-map iframe {
+    width: 100%; height: 100%; border: none;
+  }
+  .visit-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    margin-top: 2rem;
+    background: rgba(138,158,140,0.12);
+    border: 1px solid rgba(138,158,140,0.3);
+    padding: 0.5rem 1rem;
+    border-radius: 2px;
+    color: var(--sage);
+    font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  /* FOOTER */
+  footer {
+    background: var(--charcoal);
+    padding: 4rem 4rem 2rem;
+    color: rgba(245,240,232,0.4);
+  }
+  .footer-inner { max-width: 1300px; margin: 0 auto; }
+  .footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 3rem; flex-wrap: wrap; gap: 2rem; }
+  .footer-brand {}
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 700; color: var(--cream); letter-spacing: 0.02em;
+  }
+  .footer-tagline { font-size: 0.8rem; color: rgba(245,240,232,0.35); margin-top: 0.5rem; letter-spacing: 0.1em; }
+  .footer-links { display: flex; gap: 4rem; flex-wrap: wrap; }
+  .footer-col {}
+  .footer-col-title { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .footer-col ul li a { text-decoration: none; font-size: 0.85rem; color: rgba(245,240,232,0.4); transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--cream); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-copy { font-size: 0.78rem; }
+  .footer-pride { font-size: 0.78rem; display: flex; align-items: center; gap: 0.4rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* Mobile */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    nav.scrolled { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .about, .values-inner, .visit-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .vibe-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .vibe-cell.tall { grid-row: span 1; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .about, .menu-section, .vibe-section, .values-section, .visit-section { padding: 4rem 1.5rem; }
+    .divider-band { padding: 3rem 1.5rem; gap: 2rem; }
+    .reviews-section { padding: 4rem 1.5rem; }
+    footer { padding: 3rem 1.5rem 1.5rem; }
+    .hero-badges { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">Do Güd Cafe</a>
+  <ul class="nav-links">
+    <li><a href="#about">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#vibe">The Vibe</a></li>
+    <li><a href="#visit">Visit Us</a></li>
+    <li><a href="tel:09173162122" class="nav-cta">Reserve</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-decor"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Marikina · Est. in the Spirit of Güd Things</div>
+    <h1 class="hero-title">
+      Where Every Sip
+      <em>Feels Like Güd</em>
+    </h1>
+    <p class="hero-sub">A warm corner cafe in the heart of Marikina — crafting specialty coffee, comfort food, and a space where everyone belongs.</p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">Explore the Menu</a>
+      <a href="#visit" class="btn-outline">Find Us</a>
+    </div>
+  </div>
+  <div class="hero-badges">
+    <div class="badge"><span class="badge-dot"></span> Open Daily Until 11 PM</div>
+    <div class="badge"><span class="badge-dot"></span> Dine-in & Curbside Pickup</div>
+    <div class="badge"><span class="badge-dot"></span> LGBTQ+ Friendly Space</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text reveal">
+    <div class="section-label">Our Story</div>
+    <h2 class="section-title">More than coffee —<br><em>a place to feel at home</em></h2>
+    <p class="about-body">
+      Tucked along E. Rodriguez St. in Marikina, Do Güd Cafe was born from a simple idea: <strong>do good, feel good, be good.</strong> We believe the best cafes aren't just about the beans — they're about the people. The early-morning regulars, the late-night students, the families, the creatives. <br><br>
+      Every cup we serve is made with care. Every corner of our space was designed to invite you to stay. We're here for the long conversations and the comfortable silences. For the working lunches and the spontaneous dates. For you.
+    </p>
+    <div class="about-stats">
+      <div class="stat-item">
+        <div class="stat-num">4.8</div>
+        <div class="stat-label">Google Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">261</div>
+        <div class="stat-label">Reviews</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">₱500</div>
+        <div class="stat-label">Max per person</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual reveal">
+    <div class="about-img-frame">
+      <div class="about-img-placeholder">güd.</div>
+      <!-- Replace with actual cafe photo: <img src="cafe-interior.jpg" style="width:100%;height:100%;object-fit:cover;" alt="Do Güd Cafe interior"> -->
+    </div>
+    <div class="about-accent-box">
+      <div class="accent-box-title">11 PM</div>
+      <div class="accent-box-sub">Open late, every day</div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER BAND -->
+<div class="divider-band">
+  <div class="divider-item"><span class="divider-icon">☕</span> Specialty Coffee</div>
+  <div class="divider-item"><span class="divider-icon">🌿</span> Fresh Ingredients</div>
+  <div class="divider-item"><span class="divider-icon">🏠</span> Dine-in & Takeout</div>
+  <div class="divider-item"><span class="divider-icon">🌈</span> All Are Welcome</div>
+  <div class="divider-item"><span class="divider-icon">📍</span> Marikina City</div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="menu-header reveal">
+    <div>
+      <div class="section-label">What We Serve</div>
+      <h2 class="section-title">The <em>Güd Stuff</em></h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="menu-tab active" onclick="filterMenu('all', this)">All</button>
+      <button class="menu-tab" onclick="filterMenu('coffee', this)">Coffee</button>
+      <button class="menu-tab" onclick="filterMenu('non-coffee', this)">Non-Coffee</button>
+      <button class="menu-tab" onclick="filterMenu('food', this)">Food</button>
+    </div>
+  </div>
+
+  <div class="menu-grid" id="menuGrid">
+    <!-- COFFEE -->
+    <div class="menu-card" data-cat="coffee">
+      <div class="menu-card-top">
+        <div class="menu-name">Signature Brewed Coffee</div>
+        <div class="menu-price">₱100–120</div>
+      </div>
+      <p class="menu-desc">Our house blend, slow-roasted and smooth with caramel undertones.</p>
+      <span class="menu-tag">House Blend</span>
+    </div>
+    <div class="menu-card" data-cat="coffee">
+      <div class="menu-card-top">
+        <div class="menu-name">Caramel Macchiato</div>
+        <div class="menu-price">₱150–180</div>
+      </div>
+      <p class="menu-desc">Espresso layered with velvety steamed milk and house-made caramel drizzle.</p>
+      <span class="menu-tag">Bestseller</span>
+    </div>
+    <div class="menu-card" data-cat="coffee">
+      <div class="menu-card-top">
+        <div class="menu-name">Café Affogato</div>
+        <div class="menu-price">₱160</div>
+      </div>
+      <p class="menu-desc">A double shot of espresso poured over a scoop of creamy vanilla gelato.</p>
+      <span class="menu-tag">Indulgent</span>
+    </div>
+    <div class="menu-card" data-cat="coffee">
+      <div class="menu-card-top">
+        <div class="menu-name">Iced Brown Sugar Latte</div>
+        <div class="menu-price">₱150</div>
+      </div>
+      <p class="menu-desc">Cold milk, espresso, and a house brown sugar syrup — dangerously good.</p>
+      <span class="menu-tag">Cold Sip</span>
+    </div>
+    <!-- NON-COFFEE -->
+    <div class="menu-card" data-cat="non-coffee">
+      <div class="menu-card-top">
+        <div class="menu-name">Matcha Latte</div>
+        <div class="menu-price">₱140–160</div>
+      </div>
+      <p class="menu-desc">Ceremonial-grade matcha whisked with oat milk. Earthy, sweet, calming.</p>
+      <span class="menu-tag">Plant-Based</span>
+    </div>
+    <div class="menu-card" data-cat="non-coffee">
+      <div class="menu-card-top">
+        <div class="menu-name">Strawberry Milk Tea</div>
+        <div class="menu-price">₱130</div>
+      </div>
+      <p class="menu-desc">Real strawberry puree blended with milk tea and chewy pearls.</p>
+      <span class="menu-tag">Fan Favorite</span>
+    </div>
+    <div class="menu-card" data-cat="non-coffee">
+      <div class="menu-card-top">
+        <div class="menu-name">Hojicha Latte</div>
+        <div class="menu-price">₱145</div>
+      </div>
+      <p class="menu-desc">Roasted Japanese green tea with a nutty, warm depth. Perfect for unwinding.</p>
+      <span class="menu-tag">Warming</span>
+    </div>
+    <!-- FOOD -->
+    <div class="menu-card" data-cat="food">
+      <div class="menu-card-top">
+        <div class="menu-name">Avocado Toast</div>
+        <div class="menu-price">₱180</div>
+      </div>
+      <p class="menu-desc">Sourdough toast with smashed avo, microgreens, chili flakes, and a soft egg.</p>
+      <span class="menu-tag">All-Day</span>
+    </div>
+    <div class="menu-card" data-cat="food">
+      <div class="menu-card-top">
+        <div class="menu-name">Chicken Pesto Panini</div>
+        <div class="menu-price">₱220</div>
+      </div>
+      <p class="menu-desc">Grilled chicken, basil pesto, roasted tomatoes, and mozzarella in pressed bread.</p>
+      <span class="menu-tag">Filling</span>
+    </div>
+    <div class="menu-card" data-cat="food">
+      <div class="menu-card-top">
+        <div class="menu-name">Banana Walnut Loaf</div>
+        <div class="menu-price">₱95</div>
+      </div>
+      <p class="menu-desc">House-baked daily. Moist, not-too-sweet, pairs perfectly with your coffee.</p>
+      <span class="menu-tag">Baked Fresh</span>
+    </div>
+    <div class="menu-card" data-cat="food">
+      <div class="menu-card-top">
+        <div class="menu-name">Tuna Melt Toast</div>
+        <div class="menu-price">₱160</div>
+      </div>
+      <p class="menu-desc">Open-faced toast with creamy tuna, melted cheese, and sliced jalapeños.</p>
+      <span class="menu-tag">Savory</span>
+    </div>
+    <div class="menu-card" data-cat="food">
+      <div class="menu-card-top">
+        <div class="menu-name">Overnight Oats</div>
+        <div class="menu-price">₱140</div>
+      </div>
+      <p class="menu-desc">Cold creamy oats with seasonal fruit, honey, and granola crunch.</p>
+      <span class="menu-tag">Healthy</span>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 2.5rem;">
+    <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1rem;">Full menu available in-store. Prices may vary slightly.</p>
+    <a href="tel:09173162122" class="btn-primary">Call to Order: 0917 316 2122</a>
+  </div>
+</section>
+
+<!-- VIBE / ATMOSPHERE -->
+<section class="vibe-section" id="vibe">
+  <div class="vibe-inner">
+    <div class="vibe-header reveal">
+      <div class="section-label" style="justify-content:center;">The Atmosphere</div>
+      <h2 class="section-title" style="text-align:center;">A space that <em>feels like you</em></h2>
+    </div>
+    <div class="vibe-grid reveal">
+      <div class="vibe-cell tall">
+        <div class="vibe-placeholder">☕</div>
+        <div class="vibe-cell-overlay">
+          <span class="vibe-cell-label">The main room — warm and inviting</span>
+        </div>
+      </div>
+      <div class="vibe-cell">
+        <div class="vibe-placeholder">🌿</div>
+        <div class="vibe-cell-overlay">
+          <span class="vibe-cell-label">Cozy corners</span>
+        </div>
+      </div>
+      <div class="vibe-cell">
+        <div class="vibe-placeholder">✨</div>
+        <div class="vibe-cell-overlay">
+          <span class="vibe-cell-label">Perfect lighting</span>
+        </div>
+      </div>
+      <div class="vibe-cell">
+        <div class="vibe-placeholder">🍰</div>
+        <div class="vibe-cell-overlay">
+          <span class="vibe-cell-label">Fresh bakes daily</span>
+        </div>
+      </div>
+      <div class="vibe-cell">
+        <div class="vibe-placeholder">🎵</div>
+        <div class="vibe-cell-overlay">
+          <span class="vibe-cell-label">Curated playlist</span>
+        </div>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top: 1.5rem; font-size: 0.8rem; color: var(--text-muted); font-style: italic;">Replace placeholders with real cafe photos for full effect.</p>
+  </div>
+</section>
+
+<!-- VALUES -->
+<section class="values-section" id="values">
+  <div class="values-inner">
+    <div class="reveal">
+      <div class="section-label">Our Principles</div>
+      <h2 class="section-title">Built on<br><em>güd values</em></h2>
+      <div class="values-list" style="margin-top: 2rem;">
+        <div class="value-item">
+          <div class="value-num">01</div>
+          <div class="value-content">
+            <div class="value-title">Radical Welcome</div>
+            <p class="value-text">We are proudly LGBTQ+ friendly. Every person who walks through our door deserves to feel safe, seen, and celebrated.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">02</div>
+          <div class="value-content">
+            <div class="value-title">Quality Without Pretense</div>
+            <p class="value-text">Specialty coffee and freshly made food — at prices that won't make you wince. Good things shouldn't be exclusive.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">03</div>
+          <div class="value-content">
+            <div class="value-title">Community First</div>
+            <p class="value-text">We're a Marikina business, through and through. We source local, hire local, and give back to the streets that gave us life.</p>
+          </div>
+        </div>
+        <div class="value-item">
+          <div class="value-num">04</div>
+          <div class="value-content">
+            <div class="value-title">Stay Late, Stay Comfortable</div>
+            <p class="value-text">Open until 11 PM because good ideas don't clock out. Work here, rest here, just be here.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="values-quote">
+        <p class="quote-text">"We didn't open a cafe to just sell coffee. We opened it because Marikina deserved a space that says — you belong here, exactly as you are."</p>
+        <p class="quote-attr">— The Do Güd Team</p>
+        <span class="quote-tag">Est. in Marikina</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews-section" id="reviews">
+  <div class="reviews-inner">
+    <div class="reviews-header reveal">
+      <div class="section-label">What People Say</div>
+      <h2 class="section-title">The <em>Güd Word</em></h2>
+      <div class="rating-display">
+        <div class="rating-num">4.8</div>
+        <div>
+          <div class="rating-stars">★★★★★</div>
+          <div class="rating-count">261 reviews on Google</div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-grid reveal">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Honestly one of the coziest cafes in Marikina. The coffee is great and the staff are so warm. I always feel welcome here — and I come back at least twice a week."</p>
+        <div class="review-name">— Google Reviewer</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The iced latte here hits different. The ambiance is perfect for working or just chilling with friends. Prices are very reasonable too!"</p>
+        <div class="review-name">— Google Reviewer</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Love that they're open late! As someone who works night shifts, finding a safe, quiet cafe at 10 PM is a blessing. Do Güd never disappoints."</p>
+        <div class="review-name">— Google Reviewer</div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top: 3rem;">
+      <a href="https://maps.google.com" target="_blank" class="btn-outline">Read All Reviews on Google</a>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section class="visit-section" id="visit">
+  <div class="visit-inner">
+    <div class="reveal">
+      <div class="section-label">Come See Us</div>
+      <h2 class="section-title">Find your<br><em>güd place</em></h2>
+      <div class="visit-info-group">
+        <div class="visit-info-item">
+          <div class="visit-icon">📍</div>
+          <div>
+            <div class="visit-info-label">Address</div>
+            <div class="visit-info-value">9 E. Rodriguez St., Corner Lakandula<br>Marikina, Metro Manila 1708</div>
+          </div>
+        </div>
+        <div class="visit-info-item">
+          <div class="visit-icon">🕐</div>
+          <div>
+            <div class="visit-info-label">Hours</div>
+            <div class="visit-info-value">Open Daily · Closes 11 PM</div>
+          </div>
+        </div>
+        <div class="visit-info-item">
+          <div class="visit-icon">📞</div>
+          <div>
+            <div class="visit-info-label">Phone</div>
+            <div class="visit-info-value"><a href="tel:09173162122">0917 316 2122</a></div>
+          </div>
+        </div>
+        <div class="visit-info-item">
+          <div class="visit-icon">🛵</div>
+          <div>
+            <div class="visit-info-label">Options</div>
+            <div class="visit-info-value">Dine-in · Curbside Pickup</div>
+          </div>
+        </div>
+      </div>
+      <div class="visit-tag">🌈 Proud to be an LGBTQ+ Friendly Space</div>
+      <div style="margin-top: 2.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+        <a href="tel:09173162122" class="btn-primary">Call Now</a>
+        <a href="https://maps.google.com/?q=9+E.+Rodriguez+St+Corner+Lakandula+Marikina+Metro+Manila" target="_blank" class="btn-outline" style="color: var(--espresso); border-color: rgba(61,35,20,0.25);">Get Directions</a>
+      </div>
+    </div>
+    <div class="visit-map reveal">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3860.9!2d121.094!3d14.650!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3397b9c7b4c7c9cf%3A0x1!2sDo%20G%C3%BCd%20Cafe!5e0!3m2!1sen!2sph!4v1"
+        allowfullscreen="" loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="Do Güd Cafe location map"
+        style="filter: sepia(20%) saturate(80%);">
+      </iframe>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">Do Güd Cafe</div>
+        <div class="footer-tagline">Do good. Feel good. Be good.</div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <div class="footer-col-title">Visit</div>
+          <ul>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#vibe">The Space</a></li>
+            <li><a href="#visit">Directions</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Order</div>
+          <ul>
+            <li><a href="#menu">Full Menu</a></li>
+            <li><a href="tel:09173162122">Call Ahead</a></li>
+            <li><a href="#visit">Curbside Pickup</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-title">Contact</div>
+          <ul>
+            <li><a href="tel:09173162122">0917 316 2122</a></li>
+            <li><a href="#visit">9 E. Rodriguez St.</a></li>
+            <li><a href="#reviews">Leave a Review</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2025 Do Güd Cafe · Marikina, Metro Manila</div>
+      <div class="footer-pride">🌈 Proudly LGBTQ+ Friendly</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        e.target.style.transitionDelay = (e.target.dataset.delay || 0) + 'ms';
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Menu filter
+  function filterMenu(cat, btn) {
+    document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.menu-card').forEach(card => {
+      const show = cat === 'all' || card.dataset.cat === cat;
+      card.style.display = show ? 'block' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
